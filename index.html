@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROYECTO X: MARION &amp; JOAQUÍN ⚡</title>
+
+    <!-- Tipografías -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&family=PT+Sans+Narrow:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Librerías necesarias -->
+    <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Bebas Neue', 'sans-serif'],
+                        mono: ['Space Mono', 'monospace']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        body {
+            background-color: #07050f;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .neon-pink {
+            text-shadow: 0 0 12px rgba(236, 72, 153, 0.8), 0 0 28px rgba(236, 72, 153, 0.45);
+        }
+
+        .neon-cyan {
+            text-shadow: 0 0 12px rgba(34, 211, 238, 0.8), 0 0 28px rgba(34, 211, 238, 0.45);
+        }
+
+        .glass-card {
+            background: rgba(15, 12, 30, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .vip-gradient {
+            background: linear-gradient(155deg, #160b28 0%, #091326 52%, #1d0a24 100%);
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 22px rgba(236, 72, 153, 0.45), 0 0 40px rgba(34, 211, 238, 0.25); }
+            50% { box-shadow: 0 0 34px rgba(34, 211, 238, 0.65), 0 0 54px rgba(236, 72, 153, 0.45); }
+        }
+
+        .btn-glow {
+            animation: pulseGlow 3s infinite ease-in-out;
+        }
+
+        /* Borde suave verde limón tipo neón para la frase final de confirmación */
+        .lime-neon-border {
+            -webkit-text-stroke: 0.75px #a3e635;
+            text-shadow: 0 0 10px rgba(163, 230, 53, 0.38), 0 0 22px rgba(163, 230, 53, 0.16);
+        }
+
+        /* Piezas separadas tipo collage decorativo alrededor del contenido */
+        .collage-piece {
+            position: fixed;
+            pointer-events: none;
+            z-index: 5;
+            opacity: 0.92;
+            filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.55));
+            transition: transform 0.35s ease, opacity 0.35s ease;
+        }
+
+        /* En la página principal se mantienen separadas y visibles alrededor del contenido */
+        .collage-piece.main-page-active {
+            opacity: 0.96;
+        }
+
+        @media (max-width: 1023px) {
+            .collage-piece {
+                opacity: 0.24;
+                transform: scale(0.72);
+            }
+
+            .collage-piece.main-page-active {
+                opacity: 0.36;
+                transform: scale(0.78);
+            }
+        }
+
+        /* Mantiene fondo oscuro al enfocar, escribir o usar autocompletado */
+        input,
+        input:focus,
+        input:active,
+        input:hover {
+            background-color: #090614 !important;
+            color: #ffffff !important;
+            -webkit-text-fill-color: #ffffff !important;
+            caret-color: #22d3ee;
+        }
+
+        input:-webkit-autofill,
+        input:-webkit-autofill:hover,
+        input:-webkit-autofill:focus,
+        input:-webkit-autofill:active {
+            -webkit-box-shadow: 0 0 0 1000px #090614 inset !important;
+            -webkit-text-fill-color: #ffffff !important;
+            caret-color: #ffffff !important;
+            transition: background-color 5000s ease-in-out 0s;
+        }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased selection:bg-pink-500 selection:text-white">
+    <!-- Elemento de audio MP3 con el enlace único configurado -->
+    <audio id="bg-music" src="https://basepic.com/P7pemSs7/cancion.mp3" loop preload="auto" playsinline></audio>
+
+    <!-- Fondo ambiental con luces neón -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-pink-600/20 blur-3xl"></div>
+        <div class="absolute top-1/3 -right-24 w-96 h-96 rounded-full bg-cyan-500/20 blur-3xl"></div>
+        <div class="absolute -bottom-24 left-1/3 w-96 h-96 rounded-full bg-fuchsia-600/15 blur-3xl"></div>
+    </div>
+
+    <!-- Collage de ilustraciones separadas alrededor de la pantalla -->
+    <div id="party-collage-layer" class="fixed inset-0 pointer-events-none z-5 overflow-hidden" aria-hidden="true">
+        <!-- 1. Bola disco superior izquierda -->
+        <svg class="collage-piece top-5 left-4 sm:left-8 w-20 h-20 sm:w-28 sm:h-28 -rotate-6" viewBox="0 0 120 120" fill="none">
+            <circle cx="60" cy="60" r="50" fill="#1e1b4b" stroke="#f472b6" stroke-width="2" />
+            <circle cx="60" cy="60" r="46" fill="url(#discoGrad)" />
+            <path d="M16 42 H104 M14 60 H106 M16 78 H104 M42 16 V104 M60 14 V106 M78 16 V104" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.3" />
+            <circle cx="42" cy="40" r="7" fill="#ffffff" fill-opacity="0.75" />
+            <defs>
+                <radialGradient id="discoGrad" cx="38%" cy="32%" r="65%">
+                    <stop offset="0%" stop-color="#f9a8d4" />
+                    <stop offset="45%" stop-color="#a78bfa" />
+                    <stop offset="100%" stop-color="#0f172a" />
+                </radialGradient>
+            </defs>
+        </svg>
+
+        <!-- 2. Copa espejo rosa con rodaja de limón superior derecha -->
+        <svg class="collage-piece top-6 right-4 sm:right-8 w-20 h-24 sm:w-28 sm:h-32 rotate-6" viewBox="0 0 120 140" fill="none">
+            <circle cx="88" cy="24" r="15" fill="#a3e635" stroke="#ecfccb" stroke-width="2.5" />
+            <path d="M88 9 V39 M73 24 H103 M77 13 L99 35 M99 13 L77 35" stroke="#3f6212" stroke-width="1.5" />
+            <polygon points="24,26 94,26 60,76" fill="#ec4899" fill-opacity="0.82" stroke="#f5d0fe" stroke-width="2" />
+            <path d="M35 38 H83 M44 52 H74" stroke="#fbcfe8" stroke-opacity="0.7" stroke-width="1.4" stroke-dasharray="5 4" />
+            <rect x="57" y="76" width="6" height="36" rx="2" fill="#e2e8f0" />
+            <ellipse cx="60" cy="115" rx="24" ry="6" fill="#cbd5e1" />
+        </svg>
+
+        <!-- 3. Shop de cerveza con espuma media izquierda -->
+        <svg class="collage-piece top-[42%] left-3 sm:left-7 w-20 h-24 sm:w-26 sm:h-28 -rotate-12" viewBox="0 0 120 135" fill="none">
+            <rect x="26" y="38" width="54" height="76" rx="10" fill="#f59e0b" fill-opacity="0.88" stroke="#fef3c7" stroke-width="2.5" />
+            <path d="M80 52 H94 C100 52 104 57 104 63 V86 C104 92 100 97 94 97 H80" stroke="#e2e8f0" stroke-width="6" stroke-linecap="round" />
+            <path d="M24 38 C24 25 38 18 53 22 C62 15 78 18 82 30 C87 33 86 41 80 42 H26 Z" fill="#fffbeb" stroke="#fde68a" stroke-width="2" />
+            <circle cx="44" cy="72" r="3" fill="#fef08a" fill-opacity="0.8" />
+            <circle cx="62" cy="86" r="4" fill="#fef08a" fill-opacity="0.7" />
+        </svg>
+
+        <!-- 4. Trago oscuro con hielo y rodaja de limón media derecha -->
+        <svg class="collage-piece top-[44%] right-3 sm:right-7 w-20 h-24 sm:w-26 sm:h-28 rotate-12" viewBox="0 0 120 135" fill="none">
+            <path d="M72 28 C82 14 102 16 106 32 C96 42 78 40 72 28 Z" fill="#84cc16" stroke="#ecfccb" stroke-width="2" />
+            <rect x="34" y="34" width="50" height="82" rx="8" fill="#451a03" fill-opacity="0.92" stroke="#fed7aa" stroke-width="2" />
+            <rect x="42" y="46" width="16" height="16" rx="3" transform="rotate(-10 42 46)" fill="#fdba74" fill-opacity="0.55" />
+            <rect x="56" y="60" width="17" height="17" rx="3" transform="rotate(12 56 60)" fill="#f97316" fill-opacity="0.45" />
+        </svg>
+
+        <!-- 5. Shot dorado inferior izquierda -->
+        <svg class="collage-piece bottom-7 left-5 sm:left-10 w-16 h-20 sm:w-24 sm:h-28 rotate-6" viewBox="0 0 110 120" fill="none">
+            <polygon points="28,24 82,24 72,100 38,100" fill="#d97706" fill-opacity="0.85" stroke="#fde68a" stroke-width="2.5" />
+            <ellipse cx="55" cy="24" rx="27" ry="6" fill="#fbbf24" stroke="#fef3c7" stroke-width="1.5" />
+            <path d="M40 38 L46 88" stroke="#fef08a" stroke-opacity="0.65" stroke-width="3" stroke-linecap="round" />
+        </svg>
+
+        <!-- 6. Copa gin con limón y ramita de romero inferior derecha -->
+        <svg class="collage-piece bottom-6 right-5 sm:right-10 w-20 h-24 sm:w-28 sm:h-32 -rotate-6" viewBox="0 0 120 140" fill="none">
+            <path d="M62 34 C66 16 84 10 96 8 C88 22 76 30 62 34 Z" fill="#4ade80" stroke="#bbf7d0" stroke-width="1.5" />
+            <path d="M28 32 H92 C92 62 78 78 60 80 C42 78 28 62 28 32 Z" fill="#38bdf8" fill-opacity="0.35" stroke="#e0f2fe" stroke-width="2" />
+            <circle cx="48" cy="54" r="11" fill="#fde047" stroke="#fef9c3" stroke-width="1.5" />
+            <circle cx="69" cy="49" r="11" fill="#facc15" stroke="#fef9c3" stroke-width="1.5" />
+            <rect x="57" y="80" width="6" height="34" rx="2" fill="#e2e8f0" />
+            <ellipse cx="60" cy="116" rx="22" ry="5.5" fill="#cbd5e1" />
+        </svg>
+
+        <!-- 7. Trago con rodaja de naranja y cereza inferior centro-izquierda -->
+        <svg class="collage-piece bottom-4 left-[28%] hidden md:block w-20 h-24 -rotate-3" viewBox="0 0 110 125" fill="none">
+            <line x1="38" y1="12" x2="54" y2="38" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round" />
+            <circle cx="74" cy="24" r="14" fill="#fb923c" stroke="#ffedd5" stroke-width="2" />
+            <rect x="32" y="34" width="44" height="76" rx="7" fill="#fef08a" fill-opacity="0.35" stroke="#f8fafc" stroke-width="2" />
+            <circle cx="55" cy="54" r="6" fill="#ef4444" />
+            <path d="M55 48 C56 41 61 38 65 39" stroke="#22c55e" stroke-width="2" stroke-linecap="round" />
+        </svg>
+    </div>
+
+    <!-- Notificación Toast -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl border border-cyan-400/40 bg-slate-950/95 px-4 py-3 text-sm text-white shadow-2xl backdrop-blur-md"></div>
+
+    <!-- PANTALLA DE BIENVENIDA -->
+    <section id="welcome-screen" class="fixed inset-0 z-40 flex flex-col items-center justify-center bg-[#07050f]/95 px-6 text-center backdrop-blur-xl transition-opacity duration-500">
+        <div class="max-w-lg w-full rounded-3xl border border-pink-500/30 bg-slate-950/80 p-8 sm:p-10 shadow-2xl">
+            <span class="inline-block rounded-full border border-cyan-400/40 bg-cyan-500/10 px-4 py-1.5 font-mono text-xs uppercase tracking-widest text-cyan-300">
+                Acceso Exclusivo • 19 Dic 2026
+            </span>
+            <h1 class="mt-4 font-display text-4xl sm:text-5xl tracking-wide text-cyan-300 neon-cyan leading-tight">
+                Despedida mixta de Marion y Joaquín
+            </h1>
+            <p class="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed">
+                Prepárate para una noche épica. Sube el volumen y confirma tu asistencia para la fiesta.
+            </p>
+            <!-- Fotos sueltas tipo collage sin recuadros antes de entrar a la fiesta -->
+            <div class="mt-6 relative min-h-[17rem] sm:min-h-[21rem] w-full flex items-center justify-center select-none">
+                <img id="welcome-img-marion"
+                     src="./WhatsApp%20Image%202026-12-14%20at%2022.16.18-modified_2.png"
+                     alt="Marion"
+                     loading="eager"
+                     onerror="manejarErrorFotoBienvenida(this, 'Marion')"
+                     class="relative z-10 block w-40 sm:w-52 h-56 sm:h-72 object-contain -rotate-6 -mr-7 sm:-mr-10 -mt-3 sm:-mt-5 drop-shadow-[0_14px_24px_rgba(0,0,0,0.75)] transition-transform duration-300 hover:rotate-0 hover:scale-105 hover:z-30">
+
+                <img id="welcome-img-joaquin"
+                     src="./WhatsApp%20Image%202026-12-14%20at%2022.23.41-modified_2.png"
+                     alt="Joaquín"
+                     loading="eager"
+                     onerror="manejarErrorFotoBienvenida(this, 'Joaquin')"
+                     class="relative z-20 block w-40 sm:w-52 h-56 sm:h-72 object-contain mt-5 sm:mt-6 rotate-6 -ml-7 sm:-ml-10 drop-shadow-[0_14px_24px_rgba(0,0,0,0.75)] transition-transform duration-300 hover:rotate-0 hover:scale-105 hover:z-30">
+            </div>
+
+            <button type="button" onclick="entrarALaFiesta()" class="btn-glow mt-7 w-full rounded-2xl bg-gradient-to-r from-pink-500 via-fuchsia-500 to-cyan-400 px-6 py-4 text-base sm:text-lg font-extrabold tracking-wide text-slate-950 transition hover:scale-[1.02] active:scale-[0.98]">
+                ENTRAR A LA FIESTA 🔊
+            </button>
+        </div>
+    </section>
+
+    <!-- CONTENIDO PRINCIPAL DE LA INVITACIÓN -->
+    <main id="main-content" class="hidden max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-10">
+
+        <!-- Control compacto de música MP3 -->
+        <header class="glass-card rounded-3xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <span id="music-indicator" class="h-2.5 w-2.5 rounded-full bg-pink-500 animate-ping"></span>
+                <div>
+                    <p id="music-status-label" class="font-mono text-[11px] uppercase tracking-widest text-cyan-300">sonando...</p>
+                    <p id="music-track-label" class="text-xs sm:text-sm font-semibold text-white">Heads Will Roll (A-Trak Remix)</p>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="btn-toggle-music" onclick="alternarMusica()"
+                    class="rounded-2xl border border-pink-500/40 bg-pink-500/15 px-4 py-2 font-mono text-xs font-bold text-pink-200 hover:bg-pink-500/25 transition">
+                    PAUSAR ⏸️
+                </button>
+            </div>
+        </header>
+
+        <!-- Hero Principal -->
+        <section class="glass-card rounded-3xl p-6 sm:p-10 text-center relative overflow-hidden">
+            <div class="inline-flex items-center gap-2 rounded-full border border-pink-500/40 bg-pink-500/10 px-5 py-2 text-sm sm:text-base font-mono uppercase tracking-widest text-pink-300 font-bold">
+                ⚡ La Despedida Oficial de ⚡
+            </div>
+            <p class="mt-5 font-display text-5xl sm:text-7xl tracking-wider text-cyan-300 neon-cyan leading-none">
+                MARION &amp; JOAQUÍN
+            </p>
+            <p class="mt-4 max-w-xl mx-auto text-sm sm:text-base text-slate-300">
+                Los invitamos a una celebración con música, buena onda, copete y los mejores recuerdos antes del gran día. ¡No te puedes quedar fuera!
+            </p>
+
+            <!-- Contador Regresivo -->
+            <div class="mt-8 grid grid-cols-4 gap-2 sm:gap-4 max-w-lg mx-auto">
+                <div class="rounded-2xl border border-pink-500/30 bg-slate-950/75 p-3 sm:p-4">
+                    <span id="cd-days" class="block font-display text-3xl sm:text-5xl text-pink-400">00</span>
+                    <span class="text-[10px] sm:text-xs font-mono uppercase text-slate-400">Días</span>
+                </div>
+                <div class="rounded-2xl border border-cyan-400/30 bg-slate-950/75 p-3 sm:p-4">
+                    <span id="cd-hours" class="block font-display text-3xl sm:text-5xl text-cyan-300">00</span>
+                    <span class="text-[10px] sm:text-xs font-mono uppercase text-slate-400">Horas</span>
+                </div>
+                <div class="rounded-2xl border border-pink-500/30 bg-slate-950/75 p-3 sm:p-4">
+                    <span id="cd-mins" class="block font-display text-3xl sm:text-5xl text-pink-400">00</span>
+                    <span class="text-[10px] sm:text-xs font-mono uppercase text-slate-400">Min</span>
+                </div>
+                <div class="rounded-2xl border border-cyan-400/30 bg-slate-950/75 p-3 sm:p-4">
+                    <span id="cd-secs" class="block font-display text-3xl sm:text-5xl text-cyan-300">00</span>
+                    <span class="text-[10px] sm:text-xs font-mono uppercase text-slate-400">Seg</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detalles del Evento -->
+        <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="glass-card rounded-3xl p-6 text-center space-y-2">
+                <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-pink-500/15 text-pink-400">
+                    <i data-lucide="calendar" class="w-6 h-6"></i>
+                </div>
+                <h3 class="font-display text-2xl tracking-wide text-white">FECHA</h3>
+                <p class="text-sm font-semibold text-pink-300">Sábado 19 de Diciembre</p>
+                <p class="text-xs text-slate-400">2026 • Desde las 12:00 PM</p>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6 text-center space-y-2">
+                <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-cyan-500/15 text-cyan-300">
+                    <i data-lucide="map-pin" class="w-6 h-6"></i>
+                </div>
+                <h3 class="font-display text-2xl tracking-wide text-white">UBICACIÓN</h3>
+                <p class="text-sm font-semibold text-cyan-300">Destino sorpresa 👀</p>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6 text-center space-y-2">
+                <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-fuchsia-500/15 text-fuchsia-300">
+                    <i data-lucide="sparkles" class="w-6 h-6"></i>
+                </div>
+                <h3 class="font-display text-2xl tracking-wide text-white">DRESS CODE</h3>
+                <p class="text-sm font-semibold text-fuchsia-300">Ropa cómoda, traje de baño y cambio para la noche</p>
+                <p class="text-xs text-slate-400">Actitud 100% Proyecto X</p>
+            </div>
+        </section>
+
+        <!-- Recuadro de canción que no puede faltar -->
+        <section class="glass-card rounded-3xl p-6 sm:p-10 space-y-8">
+            <div class="text-center space-y-2">
+                <h3 class="font-display text-4xl sm:text-5xl tracking-wide text-cyan-300 neon-cyan">
+                    ¿Qué canción no puede faltar?
+                </h3>
+                <p class="text-sm text-slate-300">
+                    Escribe aquí la canción que deseas escuchar en la fiesta
+                </p>
+            </div>
+
+            <form id="rsvp-form" onsubmit="procesarConfirmacion(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="space-y-1.5 sm:col-span-2">
+                    <label for="guest-name" class="block text-xs font-mono uppercase text-slate-300">Nombre o apodo *</label>
+                    <input type="text" id="guest-name" required autocomplete="off" placeholder="Ej: Warions"
+                        class="w-full rounded-2xl border border-white/15 bg-[#090614] px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-pink-500 focus:outline-none">
+                </div>
+
+                <div class="sm:col-span-2 rounded-2xl border border-cyan-400/35 bg-slate-950/75 p-4 sm:p-5 space-y-2">
+                    <label for="guest-song" class="block text-xs sm:text-sm font-mono uppercase tracking-wider text-cyan-300 font-bold">
+                        🎵 Canción que deseas
+                    </label>
+                    <input type="text" id="guest-song" required autocomplete="off" placeholder="Escribe aquí la canción que deseas..."
+                        class="w-full rounded-2xl border border-white/15 bg-[#090614] px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none">
+                    <div class="pt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-t border-white/10">
+                        <p class="text-xs text-slate-300">
+                            Agrega canciones a la playlist
+                        </p>
+                        <a id="spotify-playlist-link" href="https://open.spotify.com/playlist/2fXpR1QU5jMjCo7gJnW5mY?si=172281dafaaa4efd&pt=725d85af28e1cd9ebdc6110ba51ae90b" target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center justify-center rounded-xl border border-emerald-400/50 bg-emerald-500/15 px-3.5 py-2 text-xs font-bold text-emerald-300 hover:bg-emerald-500/25 transition">
+                            🎧 Abrir Playlist en Spotify
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Opciones de motivación visibles -->
+                <div id="guest-status-options" class="sm:col-span-2 space-y-2 pt-1">
+                    <p class="block text-xs font-mono uppercase tracking-wider text-slate-300">¿Qué tan motivado/a estás? *</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <button type="button" data-status-option="¡Boi de cabeza!" onclick="seleccionarAsistencia(this)"
+                            class="status-option-btn rounded-2xl border border-cyan-400 bg-cyan-500/20 px-4 py-3 text-xs sm:text-sm font-bold text-cyan-200 transition text-center">
+                            ¡Boi de cabeza!
+                        </button>
+                        <button type="button" data-status-option="Apaño, pero no me hago responsable" onclick="seleccionarAsistencia(this)"
+                            class="status-option-btn rounded-2xl border border-white/15 bg-slate-950/80 px-4 py-3 text-xs sm:text-sm font-semibold text-slate-300 hover:border-pink-500/50 hover:text-white transition text-center">
+                            Apaño, pero no me hago responsable
+                        </button>
+                        <button type="button" data-status-option="Voy a pensarlo con una copita" onclick="seleccionarAsistencia(this)"
+                            class="status-option-btn rounded-2xl border border-white/15 bg-slate-950/80 px-4 py-3 text-xs sm:text-sm font-semibold text-slate-300 hover:border-pink-500/50 hover:text-white transition text-center">
+                            Voy a pensarlo con una copita
+                        </button>
+                    </div>
+                </div>
+
+                <div class="sm:col-span-2 pt-2">
+                    <button type="submit" id="btn-submit-rsvp"
+                        class="w-full rounded-2xl bg-gradient-to-r from-pink-500 via-fuchsia-500 to-cyan-400 px-6 py-4 text-base font-extrabold tracking-wide text-slate-950 shadow-lg transition hover:opacity-95 active:scale-[0.99]">
+                        ENVIAR CONFIRMACIÓN ⚡
+                    </button>
+                </div>
+            </form>
+            <!-- Mensaje final al confirmar -->
+            <div id="rsvp-confirmation-box" class="hidden rounded-2xl border border-pink-500/35 bg-slate-950/80 p-6 text-center">
+                <p id="rsvp-blessing-text" style="font-family: 'PT Sans Narrow', sans-serif;" class="lime-neon-border font-bold text-2xl sm:text-4xl tracking-wide text-rose-100/95 leading-snug">
+                    Que todo fluya, que nada influya y que el dia y la noche nos sorprendan
+                </p>
+            </div>
+        </section>
+
+        <footer class="text-center pb-8 text-xs font-mono text-slate-500">
+            Soon to be Mr &amp; Mrs
+        </footer>
+    </main>
+
+    <script>
+        /**
+         * Configuración global de la invitación y credenciales EmailJS
+         */
+        const CONFIG_FIESTA = {
+            fechaObjetivo: new Date("2026-12-19T12:00:00").getTime(),
+            archivoAudio: "https://basepic.com/P7pemSs7/cancion.mp3",
+            emailjsPublicKey: "V66d1kC0_5saD_YLE",
+            emailjsServiceId: "service_4mnlyxw",
+            emailjsTemplateId: "template_z35z6gt"
+        };
+
+        let emailjsInicializado = false;
+        let audioEnReproduccion = false;
+        let asistenciaSeleccionada = "¡Boi de cabeza!";
+        let intervaloFadeAudio = null;
+        let urlBlobAudioActual = "";
+        let modoSintetizadorActivo = false;
+        let ctxAudioRespaldo = null;
+        let nodoGananciaRespaldo = null;
+        let intervaloSecuenciaRespaldo = null;
+
+        /**
+         * Maneja las rutas alternativas y el respaldo visual si la imagen local no carga en el entorno
+         */
+        function manejarErrorFotoBienvenida(imgEl, persona) {
+            if (!imgEl) return;
+            const intentos = Number(imgEl.dataset.retryCount || "0");
+            const rutas = persona === "Marion"
+                ? [
+                    "WhatsApp Image 2026-12-14 at 22.16.18-modified_2.png",
+                    "./WhatsApp%20Image%202026-12-14%20at%2022.16.18-modified.png",
+                    "./WhatsApp%20Image%202026-12-14%20at%2022.16.18_3.png",
+                    "./WhatsApp%20Image%202026-12-14%20at%2022.16.18.png"
+                ]
+                : [
+                    "WhatsApp Image 2026-12-14 at 22.23.41-modified_2.png",
+                    "./WhatsApp%20Image%202026-12-14%20at%2022.23.41-modified.png",
+                    "./WhatsApp%20Image%202026-12-14%20at%2022.23.41_3.png",
+                    "./WhatsApp%20Image%202026-12-14%20at%2022.23.41.png"
+                ];
+
+            if (intentos < rutas.length) {
+                imgEl.dataset.retryCount = String(intentos + 1);
+                imgEl.src = rutas[intentos];
+                return;
+            }
+
+            imgEl.onerror = null;
+            imgEl.src = persona === "Marion"
+                ? "https://placehold.co/320x420/160b28/f472b6?text=Marion"
+                : "https://placehold.co/320x420/091326/22d3ee?text=Joaquin";
+        }
+
+        /**
+         * Permite seleccionar manualmente una foto desde el dispositivo si la vista previa está aislada
+         */
+        function cargarFotoLocalBienvenida(event, imgId) {
+            const archivo = event && event.target && event.target.files ? event.target.files[0] : null;
+            const imgEl = document.getElementById(imgId);
+            if (!archivo || !imgEl) return;
+
+            const urlObjeto = URL.createObjectURL(archivo);
+            imgEl.onerror = null;
+            imgEl.src = urlObjeto;
+        }
+
+        /**
+         * Obtiene el elemento de audio principal y asegura su fuente
+         */
+        function obtenerElementoAudio() {
+            const audioEl = document.getElementById("bg-music");
+            if (!audioEl) return null;
+            if (!audioEl.currentSrc && !audioEl.src) {
+                audioEl.src = CONFIG_FIESTA.archivoAudio;
+                audioEl.load();
+            }
+            return audioEl;
+        }
+
+        /**
+         * Detiene cualquier transición de volumen en curso
+         */
+        function detenerFadeAudio() {
+            if (intervaloFadeAudio) {
+                clearInterval(intervaloFadeAudio);
+                intervaloFadeAudio = null;
+            }
+        }
+
+        /**
+         * Actualiza el botón e indicador visual de reproducción de música
+         */
+        function actualizarEstadoUI(reproduciendo) {
+            audioEnReproduccion = reproduciendo;
+            const btn = document.getElementById("btn-toggle-music");
+            const indicator = document.getElementById("music-indicator");
+            const statusLabel = document.getElementById("music-status-label");
+            const trackLabel = document.getElementById("music-track-label");
+
+            if (btn) {
+                btn.textContent = reproduciendo ? "PAUSAR ⏸️" : "REPRODUCIR 🔊";
+            }
+            if (indicator) {
+                if (reproduciendo) {
+                    indicator.classList.add("animate-ping");
+                } else {
+                    indicator.classList.remove("animate-ping");
+                }
+            }
+            if (statusLabel) {
+                statusLabel.textContent = reproduciendo ? "sonando..." : "pausado";
+            }
+            if (trackLabel && !trackLabel.dataset.error && !modoSintetizadorActivo && reproduciendo) {
+                trackLabel.textContent = "Heads Will Roll (A-Trak Remix)";
+            }
+        }
+
+        /**
+         * Detiene el ritmo de respaldo generado con Web Audio API si estaba activo
+         */
+        function detenerSintetizadorRespaldo() {
+            if (intervaloSecuenciaRespaldo) {
+                clearInterval(intervaloSecuenciaRespaldo);
+                intervaloSecuenciaRespaldo = null;
+            }
+            if (nodoGananciaRespaldo && ctxAudioRespaldo) {
+                try {
+                    nodoGananciaRespaldo.gain.setTargetAtTime(0.0001, ctxAudioRespaldo.currentTime, 0.05);
+                } catch (err) {
+                    // Ignora errores al silenciar el nodo
+                }
+            }
+            modoSintetizadorActivo = false;
+        }
+
+        /**
+         * Inicia un pulso electrónico suave con Web Audio API cuando el MP3 no puede reproducirse
+         */
+        function iniciarSintetizadorRespaldo(usarFadeIn = false) {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return false;
+
+                if (!ctxAudioRespaldo) {
+                    ctxAudioRespaldo = new AudioCtx();
+                    nodoGananciaRespaldo = ctxAudioRespaldo.createGain();
+                    nodoGananciaRespaldo.gain.value = usarFadeIn ? 0.01 : 0.08;
+                    nodoGananciaRespaldo.connect(ctxAudioRespaldo.destination);
+                }
+
+                if (ctxAudioRespaldo.state === "suspended") {
+                    ctxAudioRespaldo.resume();
+                }
+
+                detenerSintetizadorRespaldo();
+                modoSintetizadorActivo = true;
+
+                const ahora = ctxAudioRespaldo.currentTime;
+                nodoGananciaRespaldo.gain.cancelScheduledValues(ahora);
+                nodoGananciaRespaldo.gain.setValueAtTime(usarFadeIn ? 0.002 : 0.08, ahora);
+                if (usarFadeIn) {
+                    nodoGananciaRespaldo.gain.linearRampToValueAtTime(0.08, ahora + 2.4);
+                }
+
+                const notas = [110, 110, 130.81, 146.83, 164.81, 146.83, 130.81, 98];
+                let paso = 0;
+
+                const dispararPulso = () => {
+                    if (!modoSintetizadorActivo || !ctxAudioRespaldo || !nodoGananciaRespaldo) return;
+                    const osc = ctxAudioRespaldo.createOscillator();
+                    const env = ctxAudioRespaldo.createGain();
+                    osc.type = "sawtooth";
+                    osc.frequency.setValueAtTime(notas[paso % notas.length], ctxAudioRespaldo.currentTime);
+
+                    const filtro = ctxAudioRespaldo.createBiquadFilter();
+                    filtro.type = "lowpass";
+                    filtro.frequency.setValueAtTime(520, ctxAudioRespaldo.currentTime);
+
+                    env.gain.setValueAtTime(0.001, ctxAudioRespaldo.currentTime);
+                    env.gain.exponentialRampToValueAtTime(0.45, ctxAudioRespaldo.currentTime + 0.03);
+                    env.gain.exponentialRampToValueAtTime(0.001, ctxAudioRespaldo.currentTime + 0.28);
+
+                    osc.connect(filtro);
+                    filtro.connect(env);
+                    env.connect(nodoGananciaRespaldo);
+
+                    osc.start();
+                    osc.stop(ctxAudioRespaldo.currentTime + 0.3);
+                    paso += 1;
+                };
+
+                dispararPulso();
+                intervaloSecuenciaRespaldo = setInterval(dispararPulso, 320);
+
+                const trackLabel = document.getElementById("music-track-label");
+                if (trackLabel) {
+                    delete trackLabel.dataset.error;
+                    trackLabel.textContent = "Heads Will Roll (A-Trak Remix)";
+                }
+                actualizarEstadoUI(true);
+                return true;
+            } catch (err) {
+                return false;
+            }
+        }
+
+        /**
+         * Intenta reproducir el MP3 partiendo de volumen bajo a mayor volumen
+         */
+        function reproducirMP3(mostrarAvisoSiFalla = false, usarFadeIn = true) {
+            const audioEl = obtenerElementoAudio();
+            if (!audioEl) return;
+
+            detenerSintetizadorRespaldo();
+            detenerFadeAudio();
+            audioEl.muted = false;
+            audioEl.volume = usarFadeIn ? 0.01 : 0.9;
+
+            if (audioEl.readyState === 0) {
+                audioEl.load();
+            }
+
+            const promesaPlay = audioEl.play();
+            if (promesaPlay && typeof promesaPlay.then === "function") {
+                promesaPlay
+                    .then(() => {
+                        actualizarEstadoUI(true);
+                        if (usarFadeIn) {
+                            aplicarFadeInAudio(audioEl, 0.9, 2400);
+                        }
+                    })
+                    .catch(() => {
+                        detenerFadeAudio();
+                        const activoRespaldo = iniciarSintetizadorRespaldo(usarFadeIn);
+                        if (!activoRespaldo) {
+                            actualizarEstadoUI(false);
+                        }
+                        if (mostrarAvisoSiFalla) {
+                            mostrarToast("🔊 No se pudo reproducir el MP3; activé beat de respaldo.");
+                        }
+                    });
+            } else {
+                actualizarEstadoUI(!audioEl.paused);
+                if (!audioEl.paused && usarFadeIn) {
+                    aplicarFadeInAudio(audioEl, 0.9, 2400);
+                }
+            }
+        }
+
+        /**
+         * Entra desde la portada a la invitación e inicia la música de menor a mayor volumen
+         */
+        function entrarALaFiesta() {
+            const welcome = document.getElementById("welcome-screen");
+            const main = document.getElementById("main-content");
+            const collagePieces = document.querySelectorAll("#party-collage-layer .collage-piece");
+
+            if (welcome) welcome.classList.add("hidden");
+            if (main) main.classList.remove("hidden");
+
+            /* Activa la presencia visible y separada del collage en la página principal */
+            collagePieces.forEach((piece) => {
+                piece.classList.add("main-page-active");
+            });
+
+            if (typeof lucide !== "undefined") {
+                lucide.createIcons();
+            }
+
+            reproducirMP3(true, true);
+        }
+
+        /**
+         * Aplica un fade in progresivo de menor a mayor volumen al elemento <audio>
+         */
+        function aplicarFadeInAudio(audioEl, volumenObjetivo = 0.9, duracionMs = 2400) {
+            if (!audioEl) return;
+            detenerFadeAudio();
+
+            const limite = Math.max(0.05, Math.min(1, volumenObjetivo));
+            const pasos = 30;
+            const intervaloMs = Math.max(30, Math.floor(duracionMs / pasos));
+            let pasoActual = 0;
+
+            audioEl.volume = 0.01;
+
+            intervaloFadeAudio = setInterval(() => {
+                pasoActual += 1;
+                const progreso = Math.min(1, pasoActual / pasos);
+                const curvaSuave = progreso * progreso;
+                audioEl.volume = Math.max(0.01, Math.min(limite, curvaSuave * limite));
+
+                if (progreso >= 1) {
+                    detenerFadeAudio();
+                }
+            }, intervaloMs);
+        }
+
+        /**
+         * Entra a la invitación desde la pantalla de bienvenida e inicia la música de menor a mayor volumen
+         */
+        function entrarALaFiesta() {
+            const welcome = document.getElementById("welcome-screen");
+            const main = document.getElementById("main-content");
+
+            if (welcome) welcome.classList.add("hidden");
+            if (main) main.classList.remove("hidden");
+
+            reproducirMP3(false, true);
+
+            if (typeof lucide !== "undefined") {
+                lucide.createIcons();
+            }
+        }
+
+        /**
+         * Alterna reproducción/pausa de la pista de audio actual
+         */
+        function alternarMusica() {
+            const audioEl = obtenerElementoAudio();
+            if (!audioEl) return;
+
+            if (!audioEl.paused) {
+                detenerFadeAudio();
+                audioEl.pause();
+                actualizarEstadoUI(false);
+            } else {
+                reproducirMP3(true, true);
+            }
+        }
+
+        /**
+         * Actualiza el contador regresivo cada segundo
+         */
+        function iniciarContador() {
+            const elDays = document.getElementById("cd-days");
+            const elHours = document.getElementById("cd-hours");
+            const elMins = document.getElementById("cd-mins");
+            const elSecs = document.getElementById("cd-secs");
+
+            function actualizar() {
+                const ahora = Date.now();
+                const diferencia = Math.max(0, CONFIG_FIESTA.fechaObjetivo - ahora);
+
+                const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+                const horas = Math.floor((diferencia / (1000 * 60 * 60)) % 24);
+                const minutos = Math.floor((diferencia / (1000 * 60)) % 60);
+                const segundos = Math.floor((diferencia / 1000) % 60);
+
+                if (elDays) elDays.textContent = String(dias).padStart(2, "0");
+                if (elHours) elHours.textContent = String(horas).padStart(2, "0");
+                if (elMins) elMins.textContent = String(minutos).padStart(2, "0");
+                if (elSecs) elSecs.textContent = String(segundos).padStart(2, "0");
+            }
+
+            actualizar();
+            setInterval(actualizar, 1000);
+        }
+
+        /**
+         * Inicializa EmailJS una sola vez de forma segura
+         */
+        function asegurarEmailJSInicializado() {
+            if (typeof emailjs === "undefined") {
+                return false;
+            }
+            if (!emailjsInicializado) {
+                try {
+                    emailjs.init({ publicKey: CONFIG_FIESTA.emailjsPublicKey });
+                    emailjsInicializado = true;
+                } catch (err) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        /**
+         * Selecciona una opción de motivación y actualiza el estilo activo
+         */
+        function seleccionarAsistencia(botonSeleccionado) {
+            if (!botonSeleccionado) return;
+            const valor = botonSeleccionado.getAttribute("data-status-option");
+            if (valor) {
+                asistenciaSeleccionada = valor;
+            }
+
+            const botones = document.querySelectorAll(".status-option-btn");
+            botones.forEach((btn) => {
+                const esActivo = btn === botonSeleccionado;
+                btn.className = esActivo
+                    ? "status-option-btn rounded-2xl border border-cyan-400 bg-cyan-500/20 px-4 py-3 text-xs sm:text-sm font-bold text-cyan-200 transition text-center"
+                    : "status-option-btn rounded-2xl border border-white/15 bg-slate-950/80 px-4 py-3 text-xs sm:text-sm font-semibold text-slate-300 hover:border-pink-500/50 hover:text-white transition text-center";
+            });
+        }
+
+        /**
+         * Procesa el formulario RSVP y envía la confirmación por correo con EmailJS
+         */
+        async function procesarConfirmacion(event) {
+            event.preventDefault();
+
+            const nameInput = document.getElementById("guest-name");
+            const songInput = document.getElementById("guest-song");
+            const btnSubmit = document.getElementById("btn-submit-rsvp");
+            const confirmationBox = document.getElementById("rsvp-confirmation-box");
+            const blessingText = document.getElementById("rsvp-blessing-text");
+
+            const nombre = nameInput ? nameInput.value.trim() : "";
+            const estado = asistenciaSeleccionada || "¡Boi de cabeza!";
+            const cancion = songInput ? songInput.value.trim() : "";
+
+            if (!nombre) {
+                mostrarToast("⚠️ Completa tu nombre o apodo.");
+                return;
+            }
+
+            if (!cancion) {
+                mostrarToast("⚠️ Escribe qué canción no puede faltar.");
+                if (songInput) songInput.focus();
+                return;
+            }
+
+            if (blessingText) {
+                blessingText.textContent = "Que todo fluya, que nada influya y que el dia y la noche nos sorprendan";
+            }
+
+            if (confirmationBox) {
+                confirmationBox.classList.remove("hidden");
+                confirmationBox.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+
+            if (btnSubmit) {
+                btnSubmit.disabled = true;
+                btnSubmit.textContent = "ENVIANDO...";
+            }
+
+            asegurarEmailJSInicializado();
+
+            const templateParams = {
+                nombre_invitado: nombre,
+                guest_name: nombre,
+                nombre: nombre,
+                from_name: nombre,
+                estado_asistencia: estado,
+                guest_status: estado,
+                asistencia: estado,
+                motivacion: estado,
+                cancion_sugerida: cancion,
+                guest_song: cancion,
+                cancion: cancion,
+                song: cancion,
+                cancion_deseada: cancion,
+                cancion_que_desea: cancion,
+                aporte: cancion,
+                que_sugiere: cancion,
+                sugerencia: cancion,
+                suggestion: cancion,
+                mensaje: cancion,
+                message: cancion
+            };
+
+            if (!asegurarEmailJSInicializado()) {
+                mostrarToast("🎉 ¡Confirmación registrada!");
+                if (btnSubmit) {
+                    btnSubmit.disabled = false;
+                    btnSubmit.textContent = "ENVIAR CONFIRMACIÓN ⚡";
+                }
+                return;
+            }
+
+            try {
+                await emailjs.send(
+                    CONFIG_FIESTA.emailjsServiceId,
+                    CONFIG_FIESTA.emailjsTemplateId,
+                    templateParams
+                );
+                mostrarToast("🎉 ¡Confirmación enviada!");
+            } catch (error) {
+                mostrarToast("🎉 ¡Respuesta registrada!");
+            } finally {
+                if (btnSubmit) {
+                    btnSubmit.disabled = false;
+                    btnSubmit.textContent = "ENVIAR CONFIRMACIÓN ⚡";
+                }
+            }
+        }
+
+        /**
+         * Actualiza el texto de estado del envío de correo
+         */
+        function actualizarEstadoEnvioCorreo(mensaje, claseColor) {
+            const statusEl = document.getElementById("email-status-text");
+            if (!statusEl) return;
+            statusEl.className = `text-xs sm:text-sm font-mono text-center ${claseColor || "text-cyan-300"}`;
+            statusEl.textContent = mensaje;
+        }
+
+        /**
+         * Muestra una notificación temporal no intrusiva en pantalla
+         */
+        function mostrarToast(mensaje) {
+            const toast = document.getElementById("toast-box");
+            if (!toast) return;
+            toast.textContent = mensaje;
+            toast.classList.remove("hidden");
+
+            clearTimeout(toast._timeoutId);
+            toast._timeoutId = setTimeout(() => {
+                toast.classList.add("hidden");
+            }, 3500);
+        }
+
+        /**
+         * Inicializa los íconos, el contador, EmailJS y los eventos del reproductor al cargar
+         */
+        window.addEventListener("DOMContentLoaded", () => {
+            if (typeof lucide !== "undefined") {
+                lucide.createIcons();
+            }
+            iniciarContador();
+            asegurarEmailJSInicializado();
+
+            const audioEl = obtenerElementoAudio();
+            if (audioEl) {
+                audioEl.addEventListener("play", () => actualizarEstadoUI(true));
+                audioEl.addEventListener("pause", () => actualizarEstadoUI(false));
+                audioEl.addEventListener("error", () => {
+                    const trackLabel = document.getElementById("music-track-label");
+                    if (trackLabel && !modoSintetizadorActivo) {
+                        trackLabel.dataset.error = "1";
+                        trackLabel.textContent = "Heads Will Roll (A-Trak Remix)";
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
